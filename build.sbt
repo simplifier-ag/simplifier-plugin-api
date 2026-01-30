@@ -1,6 +1,6 @@
-ThisBuild / version := "0.6.1"
+ThisBuild / version := "1.0.0"
 
-ThisBuild / scalaVersion := "2.12.15"
+ThisBuild / scalaVersion := "2.12.21"
 
 ThisBuild / organization := "io.github.simplifier-ag"
 
@@ -36,14 +36,14 @@ lazy val root = (project in file("."))
       "ch.qos.logback" % "logback-classic" % logbackV withSources() withJavadoc(),
       "com.roundeights" %% "hasher" % hasherV
     ),
-    dependencyOverrides ++= akkaOverrides ++ netty3Overrides,
+    dependencyOverrides ++= netty3Overrides,
     assembly / test := {},
     assembly / aggregate := false,
     assembly / assemblyJarName := s"simplifier-plugin-api_${scalaBinaryVersion.value}-${version.value}.jar"
   )
 
-lazy val akkaV = "2.6.20"
-lazy val akkaHttpV = "10.2.10"
+lazy val akkaV = "2.8.6"
+lazy val akkaHttpV = "10.5.3"
 lazy val netty3V = "3.10.6.Final"
 lazy val configV = "1.3.1"
 lazy val json4sV = "4.0.6"
@@ -56,12 +56,6 @@ lazy val commonsCodecV = "1.11"
 
 lazy val netty3Overrides = Seq(
   "io.netty" % "netty" % netty3V
-)
-
-// Version overrides, resolving conflict between akka 2.5 and akka-http declaring dependency to akka 2.4 (although being compatible to 2.5)
-lazy val akkaOverrides = Seq(
-  "com.typesafe.akka" %% "akka-actor" % akkaV,
-  "com.typesafe.akka" %% "akka-stream" % akkaV
 )
 
 
