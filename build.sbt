@@ -2,7 +2,9 @@ ThisBuild / version := "1.0.0"
 
 ThisBuild / scalaVersion := "2.12.21"
 
-ThisBuild / organization := "io.github.simplifier-ag"
+// since version 1.0.0 for JVM25 deployment has changed
+// to io.github.simplifierio
+ThisBuild / organization := "io.github.simplifierio"
 
 licenses := Seq(
   ("MIT", url("http://opensource.org/licenses/MIT"))
@@ -19,7 +21,7 @@ lazy val root = (project in file("."))
   .settings(
     name := "simplifier-plugin-api",
     compileSettings,
-    // PublishToMavenCentral.settings,
+    PublishToMavenCentral.settings,
     libraryDependencies ++= Seq(
       "org.scala-lang" % "scala-reflect" % scalaVersion.value,
       "com.typesafe.akka" %% "akka-actor" % akkaV withSources() withJavadoc(),
