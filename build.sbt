@@ -1,4 +1,4 @@
-ThisBuild / version := "0.6.1"
+ThisBuild / version := "0.7.0"
 
 ThisBuild / scalaVersion := "2.12.15"
 
