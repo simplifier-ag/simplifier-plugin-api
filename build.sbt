@@ -19,7 +19,7 @@ lazy val root = (project in file("."))
   .settings(
     name := "simplifier-plugin-api",
     compileSettings,
-    // PublishToMavenCentral.settings,
+    PublishToMavenCentral.settings,
     libraryDependencies ++= Seq(
       "org.scala-lang" % "scala-reflect" % scalaVersion.value,
       "com.typesafe.akka" %% "akka-actor" % akkaV withSources() withJavadoc(),
